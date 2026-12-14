@@ -1,6 +1,6 @@
 """Izvoz postaj sistema v CSV (ime, številka, lokacija, stojala, občina).
 
-  DATABASE_URL=... python tools/export_stations.py cc > postaje.csv
+  DATABASE_URL=... python tools/export_stations.py cc postaje.csv
 """
 import csv
 import io
@@ -23,7 +23,10 @@ w.writerow(["ime", "stevilka", "lat", "lng", "stojala", "obcina", "aktivna"])
 for name, num, lat, lng, racks, city, seen in rows:
     w.writerow([name, num, f"{lat:.6f}", f"{lng:.6f}", racks, city, "da" if seen and latest - seen < 86400 else "ne"])
 text = buf.getvalue()
-sys.stdout.write(text)
+if len(sys.argv) > 2:
+    open(sys.argv[2], "w", encoding="utf-8-sig").write(text)
+else:
+    sys.stdout.write(text)
 if os.environ.get("GITHUB_ACTIONS"):
     lines = text.splitlines()
     for i in range(0, len(lines), 50):

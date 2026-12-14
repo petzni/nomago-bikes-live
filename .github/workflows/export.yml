@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - run: |
           pip install "psycopg[binary]"
-          python tools/export_stations.py "${{ inputs.domains }}" > postaje.csv
+          python tools/export_stations.py "${{ inputs.domains }}" postaje.csv
       - uses: actions/upload-artifact@v4
         with:
           name: postaje-${{ inputs.domains }}
